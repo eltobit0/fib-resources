@@ -2,7 +2,7 @@
   "pack": {
     "description": [
       {
-        "text": "FIB Worldgeneration (26.3) [1.0]",
+        "text": "FIB Worldgeneration (26.4) [1.0]",
         "color": "#22BAC5",
         "bold": true
       },
@@ -15,7 +15,7 @@
         "color": "#208F1A"
       }
     ],
-    "min_format": 121,
-    "max_format": 121
+    "min_format": 129.0,
+    "max_format": 129.0
   }
 }
