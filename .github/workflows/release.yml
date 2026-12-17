@@ -26,8 +26,10 @@ jobs:
         run: |
           sha1=$(sha1sum ForceItemBattle.zip | cut -d' ' -f1)
           echo "$sha1" > ForceItemBattle.zip.sha1
-          version=$(sed 's/§.//g' ForceItemBattle/pack.mcmeta | grep -oP '\(\K[^)]+(?=\)\s*\[)|\[\K[^\]]+(?=\])' | paste -sd' ')
+          mc=$(sed 's/§.//g' ForceItemBattle/pack.mcmeta | grep -oP '\(\K[^)]+(?=\)\s*\[)' | head -1)
+          # The [x.y] in pack.mcmeta is never bumped, so number the releases per Minecraft version instead.
+          revision=$(( $(gh release list --limit 1000 --json name -q "[.[] | select(.name | startswith(\"Pack $mc \"))] | length") + 1 ))
           tag="pack-$(date -u +%Y%m%d)-${GITHUB_SHA::7}"
           gh release create "$tag" ForceItemBattle.zip ForceItemBattle.zip.sha1 unicodeItems.json FIB_Worldgen.zip \
-            --title "Pack $version ($tag)" --latest \
+            --title "Pack $mc r$revision ($tag)" --latest \
             --notes "resource-pack-sha1=$sha1"
